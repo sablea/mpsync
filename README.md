@@ -116,10 +116,11 @@ java -javaagent:mpsync-1.21.1-javaagent-1.4.3.jar -jar server.jar nogui
 
 ### 支持的游戏版本
 
-7 个 Minecraft 版本 × 5 种服务端目标 = **35 个构建**，按服务器版本和类型选择：
+7 个现代版本 × 5 种服务端目标 + **1.7.10 Forge（lwjgl3ify + Java 17+）** = **36 个构建**，按服务器版本和类型选择：
 
 | Minecraft | Fabric | Forge | NeoForge | Paper | 原版 Java Agent |
 | --- | :-: | :-: | :-: | :-: | :-: |
+| 1.7.10（lwjgl3ify + Java 17+） | — | ✅ | — | — | — |
 | 1.20.1 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 1.21.1 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | 1.21.10 | ✅ | ✅ | ✅ | ✅ | ✅ |

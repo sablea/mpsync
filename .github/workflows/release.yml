@@ -104,6 +104,7 @@ jobs:
           - { module: 26.1.2neoforge,  jdk: "25", gradle: "9.6.1" }
           - { module: 26.2neoforge,    jdk: "25", gradle: "9.6.1" }
           - { module: 26.3neoforge,    jdk: "25", gradle: "9.6.1" }
+          - { module: 1.7.10forge,     jdk: "25", gradle: "9.6.1" }
           - { module: 1.20.1forge,     jdk: "17", gradle: "8.8" }
           - { module: 1.21.1forge,     jdk: "21", gradle: "8.14.4" }
           - { module: 1.21.10forge,    jdk: "21", gradle: "9.6.1" }
@@ -140,6 +141,7 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           expected=(
+            1.7.10forge
             1.20.1fabric 1.20.1forge 1.20.1neoforge 1.20.1paper 1.20.1javaagent
             1.21.1fabric 1.21.1forge 1.21.1neoforge 1.21.1paper 1.21.1javaagent
             1.21.10fabric 1.21.10forge 1.21.10neoforge 1.21.10paper 1.21.10javaagent

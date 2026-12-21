@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "mpsync",
+    "name": "MusicParty",
+    "description": "Server-side synced listening rooms (MusicParty) for Minecraft 1.7.10 Forge (lwjgl3ify + Java 17+).",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/zihe114514/mpsync",
+    "authorList": ["yun.shan", "MuoniumPlayer Contributors"],
+    "requiredMods": ["Forge"]
+  }
+]

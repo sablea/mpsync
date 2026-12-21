@@ -1,0 +1,70 @@
+plugins {
+    id 'java-library'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.6'
+}
+
+version = mod_version
+group = mod_group_id
+base {
+    archivesName = archives_base_name
+}
+
+minecraft {
+    mcVersion = '1.7.10'
+    mcpMappingChannel = 'stable'
+    mcpMappingVersion = '12'
+}
+
+repositories {
+    maven { url = 'https://nexus.gtnewhorizons.com/repository/public/' }
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://maven.aliyun.com/repository/public' }
+}
+
+sourceSets {
+    main {
+        java.srcDirs = [
+                'src/main/java',
+                '../core/src/main/java'
+        ]
+        resources.srcDirs = [
+                'src/main/resources'
+        ]
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        // core 使用现代 Gson API，1.7.10 lwjgl3ify / GTNH 运行时已提供 Gson 2.10+
+        force 'com.google.code.gson:gson:2.10.1'
+    }
+}
+
+dependencies {
+    compileOnly 'com.google.code.gson:gson:2.10.1'
+}
+
+tasks.named('compileJava', JavaCompile).configure {
+    // RetroFuturaGradle 2.0.6 要求 Gradle 运行在 JDK 25，但使用 --release 17 输出纯 Java 17 字节码
+    //（无需额外 JDK 17 toolchain，兼容 Java 17/21/25 服务端运行时）。
+    options.encoding = 'UTF-8'
+    options.release.set(17)
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', minecraft_version
+    filteringCharset = 'UTF-8'
+    filesMatching('mcmod.info') {
+        expand 'version': project.version, 'mcversion': minecraft_version
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    archiveClassifier.set('dev')
+}
+
+tasks.named('reobfJar').configure {
+    archiveClassifier.set('')
+}

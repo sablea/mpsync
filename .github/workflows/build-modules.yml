@@ -72,7 +72,8 @@ jobs:
           - { module: 26.1.2neoforge,  jdk: "25", gradle: "9.6.1" }
           - { module: 26.2neoforge,    jdk: "25", gradle: "9.6.1" }
           - { module: 26.3neoforge,    jdk: "25", gradle: "9.6.1" }
-          # ── forge：ForgeGradle，依赖 MC 依赖在缓存里或公网可达。1.21.1 的 wrapper 停在 8.14.4 ──
+          # ── forge：ForgeGradle / RetroFuturaGradle，依赖 MC 依赖在缓存里或公网可达。1.21.1 的 wrapper 停在 8.14.4 ──
+          - { module: 1.7.10forge,     jdk: "25", gradle: "9.6.1" }
           - { module: 1.20.1forge,     jdk: "17", gradle: "8.8" }
           - { module: 1.21.1forge,     jdk: "21", gradle: "8.14.4" }
           - { module: 1.21.10forge,    jdk: "21", gradle: "9.6.1" }
@@ -102,6 +103,7 @@ jobs:
         run: |
           set -euo pipefail
           expected=(
+            1.7.10forge
             1.20.1fabric 1.20.1forge 1.20.1neoforge 1.20.1paper 1.20.1javaagent
             1.21.1fabric 1.21.1forge 1.21.1neoforge 1.21.1paper 1.21.1javaagent
             1.21.10fabric 1.21.10forge 1.21.10neoforge 1.21.10paper 1.21.10javaagent
@@ -130,4 +132,4 @@ jobs:
             echo "::error::以下模块没有产出 jar：${missing[*]}"
             exit 1
           fi
-          echo "35/35 个模块均产出可安装 jar" >> "$GITHUB_STEP_SUMMARY"
+          echo "${#expected[@]}/${#expected[@]} 个模块均产出可安装 jar" >> "$GITHUB_STEP_SUMMARY"

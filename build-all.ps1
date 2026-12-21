@@ -88,7 +88,8 @@ $targets = [ordered]@{
     '1.21.11neoforge' = $JDK21
     '26.1.2neoforge'  = $JDK25
     '26.2neoforge'    = $JDK25
-    # ── forge：ForgeGradle，依赖 Minecraft 依赖已在 forge_gradle 缓存里或公网可达 ──
+    # ── forge：ForgeGradle / RetroFuturaGradle，依赖 Minecraft 依赖已在缓存里或公网可达 ──
+    '1.7.10forge'     = $JDK25   # RetroFuturaGradle 2.0.6 需 JDK 25 运行 Gradle，--release 17 产出 Java 17 字节码
     '1.20.1forge'     = $JDK17
     '1.21.1forge'     = $JDK21
     '1.21.10forge'    = $JDK21   # ForgeGradle 7.x（Forge 60.x）

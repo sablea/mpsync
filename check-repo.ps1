@@ -22,10 +22,12 @@ $problems = New-Object System.Collections.Generic.List[string]
 function Add-Problem([string] $msg) { [void] $problems.Add($msg) }
 function Say([string] $msg) { if (-not $Quiet) { Write-Host $msg } }
 
-# 期望的模块矩阵：7 个游戏版本 x 5 个目标。多一个少一个都要人过一眼。
-$mcVersions = @('1.20.1', '1.21.1', '1.21.10', '1.21.11', '26.1.2', '26.2', '26.3')
-$loaders    = @('fabric', 'forge', 'neoforge', 'paper', 'javaagent')
-$expected   = foreach ($mc in $mcVersions) { foreach ($ld in $loaders) { "$mc$ld" } }
+# 期望的模块矩阵：7 个现代版本 x 5 个目标 + 1.7.10 Forge（lwjgl3ify + Java 17+）。多一个少一个都要人过一眼。
+$mcVersions   = @('1.20.1', '1.21.1', '1.21.10', '1.21.11', '26.1.2', '26.2', '26.3')
+$loaders      = @('fabric', 'forge', 'neoforge', 'paper', 'javaagent')
+$extraModules = @('1.7.10forge')
+$allMcVersions = @('1.7.10') + $mcVersions
+$expected     = @(foreach ($mc in $mcVersions) { foreach ($ld in $loaders) { "$mc$ld" } }) + $extraModules
 
 # 从云端构建机 / 别人机器上带回来的东西，一律不许留在仓库里。
 $forbidden = @{
@@ -70,7 +72,7 @@ foreach ($m in ($actual | Sort-Object)) {
     if (-not (Test-Path $gp) -or -not (Test-Path $bg)) { continue }
 
     $props = Read-Props $gp
-    $mc = ($mcVersions | Where-Object { $m.StartsWith($_) } | Sort-Object Length -Descending | Select-Object -First 1)
+    $mc = ($allMcVersions | Where-Object { $m.StartsWith($_) } | Sort-Object Length -Descending | Select-Object -First 1)
     $ld = $m.Substring($mc.Length)
 
     if ($props['minecraft_version'] -ne $mc) {
@@ -171,6 +173,17 @@ foreach ($m in ($actual | Sort-Object)) {
         if ($t -notmatch 'event\.registrar\([^)]*\)\.optional\(\)') {
             Add-Problem "${m}: PayloadRegistrar 没调 .optional() —— 客户端没装 mod 会被拒绝进服（#14）"
         }
+    }
+
+    if ($m -eq '1.7.10forge') {
+        $modFile = Join-Path $root '1.7.10forge\src\main\java\yun\shan\mpsync\forge1710\MpSyncServerMod.java'
+        if (Test-Path $modFile) {
+            $t = [System.IO.File]::ReadAllText($modFile, [System.Text.Encoding]::UTF8)
+            if ($t -notmatch 'acceptableRemoteVersions\s*=\s*"\*"') {
+                Add-Problem "${m}: @Mod 缺少 acceptableRemoteVersions = `"*`" —— 客户端没装 mod 会被拒绝进服（#14）"
+            }
+        }
+        continue
     }
 
     if ($m -match 'forge$' -and $m -notmatch '^1\.20\.1') {
