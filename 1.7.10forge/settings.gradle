@@ -8,10 +8,9 @@ pluginManagement {
                 includeGroupByRegex 'com\\.gtnewhorizons\\..+'
             }
         }
-        gradlePluginPortal()
-        mavenCentral()
         maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
         maven { url = 'https://maven.aliyun.com/repository/public' }
+        gradlePluginPortal()
     }
 }
 
