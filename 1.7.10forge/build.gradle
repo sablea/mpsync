@@ -54,9 +54,21 @@ dependencies {
     compileOnly 'com.google.code.gson:gson:2.10.1'
 }
 
+// RetroFuturaGradle 默认会为内部任务（compileMcLauncherJava / compilePatchedMcJava 等）
+// 请求 Java 8 toolchain；在 auto-download=false 的 CI / 单 JDK 环境下没有安装 JDK 8，
+// 统一复用当前运行 Gradle 的 JDK 编译器（JDK 25）：内部 MC 任务走 --release 8（保留 Pack200 等 JDK 8 API），
+// mod 本体 compileJava 走 --release 17 产出 Java 17 字节码。
+def currentJvmCompiler = javaToolchains.compilerFor {
+    languageVersion = JavaLanguageVersion.of(JavaVersion.current().majorVersion)
+}
+tasks.withType(JavaCompile).configureEach {
+    javaCompiler.set(currentJvmCompiler)
+    if (name != 'compileJava' && name != 'compileTestJava') {
+        options.release.set(8)
+    }
+}
+
 tasks.named('compileJava', JavaCompile).configure {
-    // RetroFuturaGradle 2.0.6 要求 Gradle 运行在 JDK 25，但使用 --release 17 输出纯 Java 17 字节码
-    //（无需额外 JDK 17 toolchain，兼容 Java 17/21/25 服务端运行时）。
     options.encoding = 'UTF-8'
     options.release.set(17)
 }
